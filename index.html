@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hichem & Zayneb's Wedding</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            color: white;
+            background-image: url('hailuo_1778511876.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        .overlay {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        h1 { font-size: 3em; margin-bottom: 10px; }
+        .location { font-style: italic; margin-bottom: 30px; font-size: 1.2em; }
+        #countdown { display: flex; justify-content: center; gap: 20px; font-size: 2em; font-weight: bold; }
+        .time-box { background: rgba(255, 255, 255, 0.2); padding: 20px; border-radius: 10px; backdrop-filter: blur(5px); }
+    </style>
+</head>
+<body>
+
+    <div class="overlay">
+        <h1>Hichem & Zayneb</h1>
+        <p class="location">Layeli Laffrane, KLM 8</p>
+
+        <div id="countdown">
+            <div class="time-box"><span id="days">0</span><br>Days</div>
+            <div class="time-box"><span id="hours">0</span><br>Hours</div>
+            <div class="time-box"><span id="minutes">0</span><br>Mins</div>
+        </div>
+    </div>
+
+    <script>
+        const weddingDate = new Date("August 20, 2026 18:00:00").getTime();
+
+        const timer = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = "The wedding day is here!";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
